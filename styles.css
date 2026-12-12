@@ -7,6 +7,7 @@
   --log-viewer-error: #ff8787;
   --log-viewer-warn: #ffd166;
   --log-viewer-info: #74c0fc;
+  --log-viewer-notice: #aaaadd;
   --log-viewer-debug: #8ce99a;
   --log-viewer-trace: #b197fc;
   --log-viewer-path: #63e6be;
@@ -294,6 +295,11 @@
 .log-viewer__severity--warn {
   border-color: var(--log-viewer-warn);
   color: var(--log-viewer-warn);
+}
+
+.log-viewer__severity--notice {
+  border-color: var(--log-viewer-notice);
+  color: var(--log-viewer-notice);
 }
 
 .log-viewer__severity--info {

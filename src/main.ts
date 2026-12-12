@@ -15,6 +15,7 @@ const SEVERITY_OPTIONS: Array<Severity | "all"> = [
   "fatal",
   "error",
   "warn",
+  "notice",
   "info",
   "debug",
   "trace",
