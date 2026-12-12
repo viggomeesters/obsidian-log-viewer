@@ -180,7 +180,7 @@ function extractMessage(
   let start = 0;
   if (timestamp) start = Math.max(start, timestamp.end);
   if (severity) start = Math.max(start, severity.end);
-  return raw.slice(start).replace(/^[\s:[\](){},;|<-]+/, "").trimEnd();
+  return raw.slice(start).replace(/^[\s:\])}>,;|<-]+/, "").trimEnd();
 }
 
 function isContinuationLine(raw: string): boolean {
