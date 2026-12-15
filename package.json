@@ -1,6 +1,6 @@
 {
   "name": "obsidian-log-viewer",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read-only log file viewer for Obsidian.",
   "license": "MIT",
   "author": "Viggo Meesters",

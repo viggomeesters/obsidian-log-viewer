@@ -2,7 +2,7 @@
 
 All notable changes to Log Viewer are documented here.
 
-## Unreleased
+## [0.1.4] - 2026-12-15
 
 - Recognise `NOTICE` as a log level, between `WARN` and `INFO` (thanks @Jaelights).
 - Keep a bracket that opens the message: `[INFO] [worker] started` now shows `[worker] started`, and JSON messages keep their opening brace (thanks @Jaelights).
