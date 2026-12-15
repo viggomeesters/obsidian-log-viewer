@@ -20,7 +20,7 @@ Log Viewer is a read-only plugin for browsing `.log` files in Obsidian. It is bu
 - Opens `.log` files in a dedicated view.
 - Shows a structured log table by default.
 - Detects common timestamps, including ISO 8601, `YYYY-MM-DD HH:mm:ss`, `YYYYMMDD-HHmm`, and epoch values.
-- Detects severity labels such as `FATAL`, `ERROR`, `WARN`, `INFO`, `DEBUG`, and `TRACE`.
+- Detects severity labels such as `FATAL`, `ERROR`, `WARN`, `NOTICE`, `INFO`, `DEBUG`, and `TRACE`.
 - Filters visible lines by text, severity, and timestamp presence.
 - Keeps a raw source view with line numbers and lightweight highlighting.
 - Preserves unstructured lines and stack traces with raw fallback behavior.

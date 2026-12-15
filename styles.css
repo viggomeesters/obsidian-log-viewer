@@ -7,6 +7,7 @@
   --log-viewer-error: var(--color-red);
   --log-viewer-warn: var(--color-orange);
   --log-viewer-info: var(--color-blue);
+  --log-viewer-notice: var(--color-pink);
   --log-viewer-debug: var(--color-green);
   --log-viewer-trace: var(--color-purple);
   --log-viewer-path: var(--color-cyan);
@@ -296,6 +297,11 @@
   color: var(--log-viewer-warn);
 }
 
+.log-viewer__severity--notice {
+  border-color: var(--log-viewer-notice);
+  color: var(--log-viewer-notice);
+}
+
 .log-viewer__severity--info {
   border-color: var(--log-viewer-info);
   color: var(--log-viewer-info);
@@ -374,6 +380,11 @@
 
 .log-viewer__tok-severity--warn {
   color: var(--log-viewer-warn);
+  font-weight: 700;
+}
+
+.log-viewer__tok-severity--notice {
+  color: var(--log-viewer-notice);
   font-weight: 700;
 }
 

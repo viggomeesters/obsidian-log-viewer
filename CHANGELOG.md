@@ -2,6 +2,11 @@
 
 All notable changes to Log Viewer are documented here.
 
+## Unreleased
+
+- Recognise `NOTICE` as a log level, between `WARN` and `INFO` (thanks @Jaelights).
+- Keep a bracket that opens the message: `[INFO] [worker] started` now shows `[worker] started`, and JSON messages keep their opening brace (thanks @Jaelights).
+
 ## [0.1.3] - 2026-12-15
 
 - Log level and path colours come from the theme (Obsidian's `--color-*` variables), so they follow the theme and light/dark mode. The fatal, error and warn counts in the summary mix that colour with the text colour, so they stay readable on light themes.

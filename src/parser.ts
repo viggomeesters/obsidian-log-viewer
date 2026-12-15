@@ -1,6 +1,6 @@
 const RENDER_LINE_LIMIT = 10000;
 
-export type Severity = "fatal" | "error" | "warn" | "info" | "debug" | "trace" | "unknown";
+export type Severity = "fatal" | "error" | "warn" | "notice" | "info" | "debug" | "trace" | "unknown";
 export type TimestampKind = "iso" | "datetime" | "life-os" | "epoch";
 
 export interface WarningItem {
@@ -44,7 +44,7 @@ interface SeverityMatch {
   end: number;
 }
 
-const SEVERITIES: Severity[] = ["fatal", "error", "warn", "info", "debug", "trace", "unknown"];
+const SEVERITIES: Severity[] = ["fatal", "error", "warn", "notice", "info", "debug", "trace", "unknown"];
 
 const TIMESTAMP_PATTERNS: Array<{ kind: TimestampKind; pattern: RegExp }> = [
   {
@@ -150,7 +150,7 @@ function closingWrapperLength(matchText: string, valueEnd: number): number {
 }
 
 function detectSeverity(text: string, offset: number): SeverityMatch | null {
-  const match = /(?:^|[\s:[({<-])((?:FATAL|ERROR|ERR|WARNING|WARN|INFO|DEBUG|TRACE))(?:[\])}:>\s-]|$)/i.exec(text);
+  const match = /(?:^|[\s:[({<-])((?:FATAL|ERROR|ERR|WARNING|WARN|NOTICE|INFO|DEBUG|TRACE))(?:[\])}:>\s-]|$)/i.exec(text);
   if (!match || match.index > 16) return null;
 
   const raw = match[1];
@@ -180,7 +180,7 @@ function extractMessage(
   let start = 0;
   if (timestamp) start = Math.max(start, timestamp.end);
   if (severity) start = Math.max(start, severity.end);
-  return raw.slice(start).replace(/^[\s:[\](){},;|<-]+/, "").trimEnd();
+  return raw.slice(start).replace(/^[\s:\])}>,;|-]+/, "").trimEnd();
 }
 
 function isContinuationLine(raw: string): boolean {
