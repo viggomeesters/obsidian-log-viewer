@@ -49,6 +49,31 @@ assert.equal(epoch.timestampKind, "epoch");
 assert.equal(epoch.severity, "fatal");
 assert.equal(epoch.message, "disk full");
 
+const notice = parseLog("NOTICE: config reloaded\n2026-01-01 12:00:00 [notice] started\nINFO: notice period started");
+assert.equal(notice.severityCounts.notice, 2);
+assert.equal(notice.lines[0].message, "config reloaded");
+assert.equal(notice.lines[2].severity, "info");
+for (const raw of ["noticed a problem", "NOTICEBOARD updated", "[worker-thread-12] NOTICE too far right"]) {
+  assert.equal(parseLogLine(raw, 1).severity, "unknown", raw);
+}
+
+const messages = [
+  ["[2026-01-01T10:00:00Z] [INFO] [worker] msg", "[worker] msg"],
+  ["NOTICE [Rules] text", "[Rules] text"],
+  ["INFO: (retry) x", "(retry) x"],
+  ['ERROR - {"code": 5}', '{"code": 5}'],
+  ["INFO: <html> tag", "<html> tag"],
+  ["2026-01-01T10:00:00Z [worker] no level", "[worker] no level"],
+  ["[INFO] plain", "plain"],
+  ["<INFO> plain", "plain"],
+  ["[ WARN ] plain", "plain"],
+  ["[12:00:00 INFO]: Done", "Done"],
+  ["INFO - dash", "dash"],
+];
+for (const [raw, expected] of messages) {
+  assert.equal(parseLogLine(raw, 1).message, expected, raw);
+}
+
 const largeLog = Array.from({ length: 10005 }, (_, index) => `2026-06-07T20:57:${String(index % 60).padStart(2, "0")}Z INFO line ${index}`).join("\n");
 const large = parseLog(largeLog);
 assert.equal(large.renderedLines.length, 10000);
