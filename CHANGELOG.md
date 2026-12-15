@@ -1,5 +1,11 @@
 # Changelog
 
+All notable changes to Log Viewer are documented here.
+
+## [0.1.3] - 2026-12-15
+
+- Log level and path colours come from the theme (Obsidian's `--color-*` variables), so they follow the theme and light/dark mode. The fatal, error and warn counts in the summary mix that colour with the text colour, so they stay readable on light themes.
+
 ## 0.1.2 - 2026-11-16
 
 - Maintenance verification for Obsidian 1.15.1 on macOS desktop.
@@ -9,9 +15,6 @@
 
 - Cross-platform production build.
 - Current Community installation documentation.
-
-
-All notable changes to Log Viewer are documented here.
 
 ## 0.1.0 - 2026-06-07
 

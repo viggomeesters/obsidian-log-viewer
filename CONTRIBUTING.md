@@ -5,10 +5,14 @@ Thanks for helping improve Log Viewer.
 ## Local setup
 
 ```bash
-npm install
-npm run build
-npx tsc --noEmit
-npm test
+npm ci
+./scripts/check.sh
+```
+
+`./scripts/check.sh` is the one local check: manifest and version rules, a clean `npm ci`, build, tests, Obsidian lint, bundle and privacy scans, and the type check. It needs Node with npm and `jq`, and checks the working tree, so commit or stash first. Enable the pre-push hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
 ```
 
 For manual testing, copy the repository into `.obsidian/plugins/log-viewer/` in a test vault, reload the app, and open `.log` files.
@@ -19,7 +23,7 @@ For manual testing, copy the repository into `.obsidian/plugins/log-viewer/` in 
 - Do not add network APIs in runtime plugin code.
 - Do not add clipboard access without explicit user action and documentation.
 - Preserve parser fixture coverage for timestamps, severities, stack traces, unstructured lines, and render caps.
-- Run build, typecheck, and tests before opening a PR.
+- Run `./scripts/check.sh` before opening a PR.
 
 ## Release assets
 
@@ -28,3 +32,11 @@ Community releases must include:
 - `main.js`
 - `manifest.json`
 - `styles.css`
+
+## Releasing
+
+Only the maintainer, or an agent the maintainer asked to release. With the version bump and the changelog section (heading `## [0.1.3] - <date>`, with the brackets) merged to `main`:
+
+- Dry run (everything except tag and publish): `./scripts/release-local.sh 0.1.3 --dry-run`
+- Release: `./scripts/release-local.sh 0.1.3` builds from a clean clone of `main`, runs `./scripts/check.sh`, tags, publishes `main.js`, `manifest.json`, `styles.css` and `SHA256SUMS.txt`, and reads the release back with `./scripts/check.sh --release` (tag without `v`, not a draft, the assets and the manifest version).
+- The release workflow in `.github/workflows` is not used while GitHub Actions is unavailable.

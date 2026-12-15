@@ -3,14 +3,14 @@
   --log-viewer-muted: var(--text-muted);
   --log-viewer-code: var(--font-monospace);
   --log-viewer-header: var(--background-secondary);
-  --log-viewer-fatal: #ff6b6b;
-  --log-viewer-error: #ff8787;
-  --log-viewer-warn: #ffd166;
-  --log-viewer-info: #74c0fc;
-  --log-viewer-notice: #aaaadd;
-  --log-viewer-debug: #8ce99a;
-  --log-viewer-trace: #b197fc;
-  --log-viewer-path: #63e6be;
+  --log-viewer-fatal: var(--color-red);
+  --log-viewer-error: var(--color-red);
+  --log-viewer-warn: var(--color-orange);
+  --log-viewer-info: var(--color-blue);
+  --log-viewer-notice: var(--color-pink);
+  --log-viewer-debug: var(--color-green);
+  --log-viewer-trace: var(--color-purple);
+  --log-viewer-path: var(--color-cyan);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -154,12 +154,12 @@
 .log-viewer__pill--fatal,
 .log-viewer__pill--error {
   border-color: var(--log-viewer-error);
-  color: var(--log-viewer-error);
+  color: color-mix(in srgb, var(--log-viewer-error) 65%, var(--text-normal));
 }
 
 .log-viewer__pill--warn {
   border-color: var(--log-viewer-warn);
-  color: var(--log-viewer-warn);
+  color: color-mix(in srgb, var(--log-viewer-warn) 65%, var(--text-normal));
 }
 
 .log-viewer__note {
@@ -380,6 +380,11 @@
 
 .log-viewer__tok-severity--warn {
   color: var(--log-viewer-warn);
+  font-weight: 700;
+}
+
+.log-viewer__tok-severity--notice {
+  color: var(--log-viewer-notice);
   font-weight: 700;
 }
 
