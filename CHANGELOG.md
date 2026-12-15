@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Log level and path colours come from the theme (Obsidian's `--color-*` variables), so they follow the theme and light/dark mode.
+
 ## 0.1.2 - 2026-11-16
 
 - Maintenance verification for Obsidian 1.15.1 on macOS desktop.
