@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Log level and path colours come from the theme (Obsidian's `--color-*` variables), so they follow the theme and light/dark mode.
+- Log level and path colours come from the theme (Obsidian's `--color-*` variables), so they follow the theme and light/dark mode. The fatal, error and warn counts in the summary mix that colour with the text colour, so they stay readable on light themes.
 
 ## 0.1.2 - 2026-11-16
 

@@ -153,12 +153,12 @@
 .log-viewer__pill--fatal,
 .log-viewer__pill--error {
   border-color: var(--log-viewer-error);
-  color: var(--log-viewer-error);
+  color: color-mix(in srgb, var(--log-viewer-error) 65%, var(--text-normal));
 }
 
 .log-viewer__pill--warn {
   border-color: var(--log-viewer-warn);
-  color: var(--log-viewer-warn);
+  color: color-mix(in srgb, var(--log-viewer-warn) 65%, var(--text-normal));
 }
 
 .log-viewer__note {
